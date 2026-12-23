@@ -1,5 +1,7 @@
 # Product analytics layer
 
+**[Open the live app](https://manasi-growth-analytics.streamlit.app)** · [![CI](https://github.com/ManasiRawas/product-analytics-layer/actions/workflows/ci.yml/badge.svg)](https://github.com/ManasiRawas/product-analytics-layer/actions/workflows/ci.yml)
+
 **Raw product events to trusted growth, activation, retention and adoption metrics.** A tracking plan, dbt models and a dbt semantic layer (MetricFlow), so every metric has one definition.
 
 ![growth](docs/growth.png)
