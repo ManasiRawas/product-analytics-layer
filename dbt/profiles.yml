@@ -1,0 +1,7 @@
+product_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('PA_DB', '../product.duckdb') }}"
+      threads: 2

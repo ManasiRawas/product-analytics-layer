@@ -1,0 +1,19 @@
+models:
+  - name: dim_users
+    description: One row per real user, with first actions and the company-wide activation flag
+    columns:
+      - {name: user_id, data_tests: [unique, not_null]}
+      - {name: channel, data_tests: [{accepted_values: {arguments: {values: [organic, paid_search, referral, partner]}}}]}
+  - name: fct_sessions
+    columns:
+      - {name: session_id, data_tests: [unique, not_null]}
+      - {name: user_id, data_tests: [{relationships: {arguments: {to: ref('dim_users'), field: user_id}}}]}
+  - name: fct_user_days
+    columns:
+      - {name: user_day_id, data_tests: [unique, not_null]}
+  - name: mart_growth_accounting
+    columns:
+      - {name: week, data_tests: [unique, not_null]}
+  - name: mart_early_signals
+    columns:
+      - {name: signal, data_tests: [unique]}

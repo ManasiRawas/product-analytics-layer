@@ -1,0 +1,8 @@
+sources:
+  - name: raw
+    description: Event stream and user table from the app
+    config:
+      external_location: "../data/{name}.parquet"
+    tables:
+      - name: events_valid
+      - name: users

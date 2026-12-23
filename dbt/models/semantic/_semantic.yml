@@ -1,0 +1,85 @@
+models:
+  - name: time_spine_daily
+    time_spine: {standard_granularity_column: date_day}
+    columns:
+      - {name: date_day, granularity: day}
+
+semantic_models:
+  - name: users
+    model: ref('dim_users')
+    defaults: {agg_time_dimension: signed_up_at}
+    entities:
+      - {name: user, type: primary, expr: user_id}
+    dimensions:
+      - {name: signed_up_at, type: time, type_params: {time_granularity: day}}
+      - {name: channel, type: categorical}
+      - {name: country, type: categorical}
+      - {name: platform, type: categorical}
+      - {name: company_size, type: categorical}
+    measures:
+      - {name: signups, agg: count, expr: user_id}
+      - {name: eligible_signups, agg: sum, expr: "had_full_window::int"}
+      - {name: activated_signups, agg: sum, expr: "(is_activated and had_full_window)::int"}
+  - name: subscriptions
+    model: ref('dim_users')
+    defaults: {agg_time_dimension: upgraded_at}
+    entities:
+      - {name: user, type: primary, expr: user_id}
+    dimensions:
+      - {name: upgraded_at, type: time, type_params: {time_granularity: day}}
+    measures:
+      - {name: new_mrr, agg: sum, expr: mrr}
+  - name: user_days
+    model: ref('fct_user_days')
+    defaults: {agg_time_dimension: activity_date}
+    entities:
+      - {name: user_day, type: primary, expr: user_day_id}
+      - {name: user, type: foreign, expr: user_id}
+    dimensions:
+      - {name: activity_date, type: time, type_params: {time_granularity: day}}
+    measures:
+      - {name: active_users, agg: count_distinct, expr: user_id}
+      - {name: sessions, agg: sum, expr: sessions}
+      - {name: core_actions, agg: sum, expr: core_actions}
+
+metrics:
+  - name: signups
+    label: Signups
+    description: Real users who created an account
+    type: simple
+    type_params: {measure: signups}
+  - name: active_users
+    label: Active users
+    description: Users with at least one session in the period
+    type: simple
+    type_params: {measure: active_users}
+  - name: sessions
+    label: Sessions
+    type: simple
+    type_params: {measure: sessions}
+  - name: core_actions
+    label: Core actions
+    type: simple
+    type_params: {measure: core_actions}
+  - name: new_mrr
+    label: New MRR
+    description: Monthly recurring revenue added by first upgrades
+    type: simple
+    type_params: {measure: new_mrr}
+  - name: activated_signups
+    label: Activated signups
+    type: simple
+    type_params: {measure: activated_signups}
+  - name: eligible_signups
+    label: Signups with a full 7-day window
+    type: simple
+    type_params: {measure: eligible_signups}
+  - name: activation_rate
+    label: Activation rate
+    description: Share of signups that create a project and complete a task within 7 days. Users younger than 7 days are left out.
+    type: ratio
+    type_params: {numerator: activated_signups, denominator: eligible_signups}
+  - name: sessions_per_active_user
+    label: Sessions per active user
+    type: ratio
+    type_params: {numerator: sessions, denominator: active_users}

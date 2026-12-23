@@ -1,0 +1,13 @@
+# The contract between the app team and analytics. CI and the pipeline both check events against it.
+app: Loopdesk (fictional project-management SaaS)
+events:
+  signed_up:         {required: [platform]}
+  session_started:   {required: [platform]}
+  project_created:   {required: [template]}
+  task_created:      {required: []}
+  task_completed:    {required: []}
+  teammate_invited:  {required: [role]}
+  comment_added:     {required: []}
+  file_uploaded:     {required: [size_kb]}
+  automation_created: {required: [trigger], since: "2026-07-06"}
+  plan_upgraded:     {required: [plan, mrr]}
